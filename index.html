@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="VO3 AI — Plateforme mondiale de génération de vidéos IA. Créez des vidéos cinématiques en quelques secondes. Accès gratuit et illimité.">
+  <title>VO3 AI — Plateforme Mondiale de Génération Vidéo IA</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <!-- Animated Background Orbs -->
+  <div class="bg-orb bg-orb-1"></div>
+  <div class="bg-orb bg-orb-2"></div>
+  <div class="bg-orb bg-orb-3"></div>
+
+  <!-- Live Ticker Bar -->
+  <div class="ticker-bar">
+    <span class="ticker-badge"><span id="ticker-dot" style="width:6px;height:6px;background:#34d399;border-radius:50%;display:inline-block;"></span> LIVE</span>
+    <span id="ticker-text">🌍 <strong><span id="ticker-count">184 920</span> vidéos</strong> générées aujourd'hui dans le monde · Accès 100% Gratuit & Illimité</span>
+    <a href="#studio">Créer maintenant →</a>
+  </div>
+
+  <!-- Header -->
+  <header class="navbar">
+    <a href="#" class="nav-brand">
+      <div class="brand-logo">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+      </div>
+      <span>VO3 AI</span>
+      <span class="brand-v">GLOBAL</span>
+    </a>
+
+    <ul class="nav-links">
+      <li><a href="#studio" class="active" data-i18n="nav.studio">Studio</a></li>
+      <li><a href="#db" data-i18n="nav.projects">Base de Données (<span id="db-count">0</span>)</a></li>
+      <li><a href="#vovoo" data-i18n="nav.agent">Agent Vovoo</a></li>
+      <li><a href="#gallery" data-i18n="nav.gallery">Galerie</a></li>
+    </ul>
+
+    <div class="nav-right">
+      <div class="online-pill">
+        <span class="dot-pulse"></span>
+        <span id="online-num">1 248 en ligne</span>
+      </div>
+      <select id="lang-sel" class="lang-sel" title="Language">
+        <option value="fr">🇫🇷 Français</option>
+        <option value="en">🇬🇧 English</option>
+        <option value="es">🇪🇸 Español</option>
+        <option value="de">🇩🇪 Deutsch</option>
+        <option value="pt">🇧🇷 Português</option>
+        <option value="ar">🇸🇦 العربية</option>
+        <option value="zh">🇨🇳 中文</option>
+        <option value="ja">🇯🇵 日本語</option>
+      </select>
+      <a href="#studio" class="btn btn-primary btn-sm" data-i18n="nav.cta">🚀 Créer</a>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero container">
+    <div class="hero-eyebrow" data-i18n="hero.tag">✨ Puissant · Fonctionnel · Utilisé par le monde entier</div>
+    <h1 class="hero-title">
+      <span data-i18n="hero.title1">Créez des Vidéos IA</span><br>
+      <span class="g" data-i18n="hero.title2">Exactement comme vous le demandez</span>
+    </h1>
+    <p class="hero-sub" data-i18n="hero.sub">Tapez votre demande (ex: un bébé qui pleure) et notre moteur IA génère instantanément la vidéo correspondante. Base de données intégrée. Sans abonnement. Disponible dans le monde entier.</p>
+
+    <div class="hero-cta">
+      <a href="#studio" class="btn btn-primary" data-i18n="hero.cta1">🎬 Démarrer mon Projet</a>
+      <a href="#vovoo" class="btn btn-secondary" data-i18n="hero.cta2">🤖 Agent Vovoo</a>
+    </div>
+
+    <!-- Live Stats Strip -->
+    <div class="stats-strip">
+      <div class="stat-cell">
+        <div class="stat-n g-blue" id="stat-total">184 920+</div>
+        <div class="stat-lbl" data-i18n="stats.videos">Vidéos Générées</div>
+      </div>
+      <div class="stat-cell">
+        <div class="stat-n g-purple" id="stat-users">42 800+</div>
+        <div class="stat-lbl" data-i18n="stats.creators">Créateurs Actifs</div>
+      </div>
+      <div class="stat-cell">
+        <div class="stat-n g-green">99.9%</div>
+        <div class="stat-lbl" data-i18n="stats.accuracy">Fidélité des Demandes</div>
+      </div>
+      <div class="stat-cell">
+        <div class="stat-n" style="color:#f472b6">4 Moteurs</div>
+        <div class="stat-lbl">Veo 3.1 · Kling · Wan · Sora</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ STUDIO ══════════════════════════════════════ -->
+  <section class="studio-wrap container" id="studio">
+    <div class="sec-header">
+      <h2 class="sec-title" data-i18n="studio.title">🎬 Studio de Création Vidéo IA</h2>
+      <p class="sec-sub" data-i18n="studio.sub">Saisissez votre demande exacte et notre moteur réalise la vidéo correspondante.</p>
+    </div>
+
+    <div class="studio-card">
+      <!-- Mode Tabs -->
+      <div class="mode-tabs">
+        <button class="mode-tab active" data-mode="text">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+          <span data-i18n="tab.text">Texte → Vidéo</span>
+        </button>
+        <button class="mode-tab" data-mode="image">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+          <span data-i18n="tab.image">Image → Vidéo</span>
+        </button>
+        <button class="mode-tab" data-mode="audio">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg>
+          <span data-i18n="tab.audio">Audio & Lipsync</span>
+        </button>
+      </div>
+
+      <div class="studio-grid">
+        <!-- ─── Left: Inputs ─── -->
+        <div>
+          <div class="field">
+            <div class="field-label">
+              <span data-i18n="field.title">Titre du projet</span>
+            </div>
+            <input id="proj-title" type="text" class="input-ctrl" placeholder="Ex: Restaurant de Bebo, Un bébé qui pleure..." style="margin-bottom:14px;">
+          </div>
+
+          <div class="field">
+            <div class="field-label">
+              <span data-i18n="field.prompt">Décrivez exactement ce que vous souhaitez</span>
+              <button id="btn-enhance" class="btn btn-secondary btn-xs" style="color:#38bdf8;border-color:rgba(56,189,248,.3);" data-i18n="btn.enhance">✨ Enrichir IA</button>
+            </div>
+            <textarea id="prompt-input" class="textarea-prompt" placeholder="Ex: Un bébé qui pleure doucement · Une voiture de sport filant à toute vitesse · Un chef cuisinier dans un restaurant de luxe..."></textarea>
+          </div>
+
+          <!-- Image upload (image mode) -->
+          <div id="image-field" class="field" style="display:none;">
+            <div class="field-label" data-i18n="field.image">Image source</div>
+            <div class="dropzone" id="dropzone">
+              <div style="font-size:28px;margin-bottom:8px;">📁</div>
+              <p style="font-size:13px;color:var(--t-muted);" data-i18n="dropzone.text">Cliquez ou glissez votre image ici</p>
+            </div>
+          </div>
+
+          <!-- Controls -->
+          <div class="row-3" style="margin-bottom:18px;">
+            <div>
+              <div class="field-label" style="margin-bottom:8px;" data-i18n="field.model">Moteur IA</div>
+              <select id="model-sel" class="select-ctrl">
+                <option value="veo">⚡ Google Veo 3.1 Lite</option>
+                <option value="kling">🎬 Kling 3.0 Pro</option>
+                <option value="wan">🌊 Wan 2.7 Cinematic</option>
+                <option value="sora">🚀 Sora Ultra</option>
+              </select>
+            </div>
+            <div>
+              <div class="field-label" style="margin-bottom:8px;" data-i18n="field.format">Format</div>
+              <select id="ratio-sel" class="select-ctrl">
+                <option value="16:9">16:9 Horizontal</option>
+                <option value="9:16">9:16 Vertical</option>
+                <option value="1:1">1:1 Carré</option>
+                <option value="21:9">21:9 Cinéma</option>
+              </select>
+            </div>
+            <div>
+              <div class="field-label" style="margin-bottom:8px;" data-i18n="field.duration">Durée</div>
+              <select id="dur-sel" class="select-ctrl">
+                <option value="5s">5 Secondes</option>
+                <option value="10s">10 Secondes</option>
+                <option value="15s">15 Secondes</option>
+                <option value="30s">30 Secondes</option>
+              </select>
+            </div>
+          </div>
+
+          <button id="btn-generate" class="btn btn-primary" style="width:100%;padding:15px;font-size:15px;" data-i18n="btn.generate">
+            🚀 Générer la Vidéo Exacte
+          </button>
+        </div>
+
+        <!-- ─── Right: Preview ─── -->
+        <div class="preview-panel" id="preview-panel">
+          <!-- Placeholder -->
+          <div class="ph-view" id="ph-view">
+            <div class="ph-icon">🎬</div>
+            <p data-i18n="ph.title">La vidéo générée apparaîtra ici</p>
+            <span data-i18n="ph.sub">Saisissez votre demande exacte et cliquez Générer</span>
+          </div>
+
+          <!-- Rendering -->
+          <div class="rend-view" id="rend-view">
+            <div class="rend-spinner"></div>
+            <div style="font-weight:700;font-size:15px;margin-bottom:6px;" data-i18n="rend.title">Génération en cours...</div>
+            <div class="rend-log" id="rend-log">Initialisation du moteur...</div>
+            <div class="progress-bg"><div class="progress-fill" id="progress-fill"></div></div>
+            <div class="progress-pct" id="progress-pct">0%</div>
+          </div>
+
+          <!-- Result -->
+          <div class="result-view" id="result-view">
+            <video id="result-video" class="result-video" controls autoplay loop muted playsinline></video>
+            <div class="result-info" id="result-info"></div>
+            <div class="result-actions">
+              <button id="btn-download" class="btn btn-secondary btn-sm" data-i18n="btn.download">💾 Exporter MP4</button>
+              <button id="btn-save" class="btn btn-green btn-sm" data-i18n="btn.save">🗄️ Sauvegarder en BD</button>
+              <button id="btn-remix" class="btn btn-secondary btn-sm" data-i18n="btn.remix">🔁 Régénérer</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ DATABASE SECTION ════════════════════════════ -->
+  <section class="db-section container" id="db">
+    <div class="db-toolbar">
+      <div>
+        <h2 class="sec-title" style="margin-bottom:4px;">
+          🗄️ <span data-i18n="db.title">Base de Données Projets</span>
+          <span class="db-badge" id="db-badge">0 projets</span>
+        </h2>
+        <p class="sec-sub" data-i18n="db.sub">Tous vos projets sont enregistrés localement et disponibles à tout moment.</p>
+      </div>
+      <div style="display:flex;gap:10px;align-items:center;">
+        <input id="db-search" type="text" class="db-search" placeholder="🔍 Rechercher un projet..." data-i18n-ph="db.search">
+        <button id="btn-clear-db" class="btn btn-secondary btn-sm" data-i18n="btn.cleardb">🗑️ Vider BD</button>
+      </div>
+    </div>
+    <div class="grid-cards" id="db-grid">
+      <div class="empty-state" id="db-empty">
+        <div class="es-icon">🗄️</div>
+        <p data-i18n="db.empty">Aucun projet enregistré. Générez votre première vidéo et sauvegardez-la !</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ VOVOO AI AGENT ══════════════════════════════ -->
+  <section class="agent-section container" id="vovoo">
+    <div class="sec-header">
+      <h2 class="sec-title">🤖 <span data-i18n="agent.title">Agent Vovoo IA</span></h2>
+      <p class="sec-sub" data-i18n="agent.sub">Assistant intelligent connecté à votre base de données. Décrivez votre projet et Vovoo s'en occupe.</p>
+    </div>
+
+    <div class="agent-card">
+      <div class="agent-left">
+        <div class="agent-avatar">🤖</div>
+        <div style="font-weight:700;font-size:18px;margin-bottom:8px;" data-i18n="agent.name">Vovoo IA</div>
+        <p style="font-size:13px;color:var(--t-muted);margin-bottom:20px;" data-i18n="agent.desc">Je comprends exactement vos demandes et génère la vidéo correspondante. Essayez les exemples ci-dessous !</p>
+
+        <div style="display:flex;flex-direction:column;gap:8px;">
+          <div style="font-size:11px;font-weight:700;color:var(--t-dim);margin-bottom:4px;" data-i18n="agent.examples">ESSAYEZ :</div>
+          <button class="btn btn-secondary btn-sm recipe-btn" data-recipe="Un bébé qui pleure">👶 Un bébé qui pleure</button>
+          <button class="btn btn-secondary btn-sm recipe-btn" data-recipe="Un chef cuisinier au Restaurant de Bebo">🍽️ Restaurant de Bebo</button>
+          <button class="btn btn-secondary btn-sm recipe-btn" data-recipe="Une voiture de sport filant à toute vitesse">🏎️ Voiture de sport</button>
+          <button class="btn btn-secondary btn-sm recipe-btn" data-recipe="Un coucher de soleil sur l'océan">🌅 Coucher de soleil</button>
+          <button class="btn btn-secondary btn-sm recipe-btn" data-recipe="Une forêt enchantée mystique">🌲 Forêt enchantée</button>
+        </div>
+      </div>
+
+      <div class="agent-chat">
+        <div class="chat-msgs" id="chat-msgs">
+          <div class="bubble bot" data-i18n="agent.welcome">
+            Bonjour ! Je suis Vovoo. Dites-moi exactement ce que vous souhaitez créer (ex: "un bébé qui pleure") et je génère immédiatement la vidéo correspondante ! 🎬
+          </div>
+        </div>
+        <div class="chat-input-row">
+          <input type="text" id="chat-input" class="input-ctrl" placeholder="Tapez votre demande exacte...">
+          <button id="btn-chat-send" class="btn btn-accent" data-i18n="btn.send">Envoyer</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ SHOWCASE GALLERY ════════════════════════════ -->
+  <section class="showcase-section container" id="gallery">
+    <div class="sec-header">
+      <h2 class="sec-title" data-i18n="gallery.title">🌍 Galerie Mondiale d'Inspiration</h2>
+      <p class="sec-sub" data-i18n="gallery.sub">Exemples réels correspondant aux demandes des utilisateurs. Cliquez sur "Utiliser" pour tester.</p>
+      <div class="filter-row">
+        <button class="filt-btn active" data-filter="all" data-i18n="filter.all">Tous</button>
+        <button class="filt-btn" data-filter="baby" data-i18n="filter.baby">Bébé</button>
+        <button class="filt-btn" data-filter="food" data-i18n="filter.food">Restaurant</button>
+        <button class="filt-btn" data-filter="nature" data-i18n="filter.nature">Nature</button>
+        <button class="filt-btn" data-filter="cinematic" data-i18n="filter.cinematic">Cinématique</button>
+        <button class="filt-btn" data-filter="vehicle" data-i18n="filter.vehicle">Véhicules</button>
+      </div>
+    </div>
+    <div class="grid-cards" id="gallery-grid"></div>
+  </section>
+
+  <!-- Toast -->
+  <div id="toast-container"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
